@@ -88,13 +88,20 @@ function Sync-AgentFile {
 }
 
 # 4. Cablear perfiles de Google Antigravity dentro de T3 Code
+# (Solo AGENTS.md — evita duplicar reglas en cada turno si también existe GEMINI.md idéntico)
 $AgBase = Join-Path $env:USERPROFILE '.t3\userdata\providers\antigravity'
 if (Test-Path $AgBase) {
   Get-ChildItem -Directory $AgBase | ForEach-Object {
     $CfgDir = Join-Path $_.FullName 'config'
     if (Test-Path $CfgDir) {
       Sync-AgentFile $CanonicalAgents (Join-Path $CfgDir 'AGENTS.md')
-      Sync-AgentFile $CanonicalAgents (Join-Path $CfgDir 'GEMINI.md')
+      $DupGemini = Join-Path $CfgDir 'GEMINI.md'
+      if (Test-Path $DupGemini) {
+        if ((Get-FileHash $DupGemini -Algorithm SHA256).Hash -eq (Get-FileHash $CanonicalAgents -Algorithm SHA256).Hash) {
+          Remove-Item -Path $DupGemini -Force
+          Write-Host "[OK]   Eliminado GEMINI.md duplicado para evitar doble carga de tokens: $DupGemini" -ForegroundColor Green
+        }
+      }
       Sync-AgentFile $CanonicalHooks (Join-Path $CfgDir 'hooks.json')
       Sync-AgentFile (Join-Path $CanonicalSkillDir 'SKILL.md') (Join-Path $CfgDir 'skills\t3cortex-memory\SKILL.md')
     }
