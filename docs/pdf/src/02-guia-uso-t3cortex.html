@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guía de Uso — T3Cortex (Obsidian + T3 Code)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm 13mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.4;
+      font-size: 9pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f766e 52%, #0e7490 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      border-radius: 11px;
+      margin-bottom: 13px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ecfeff;
+      font-size: 7.8pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .cover-banner h1 {
+      margin: 0 0 6px 0;
+      font-size: 19pt;
+      line-height: 1.15;
+    }
+    .cover-banner p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 9.4pt;
+    }
+    .meta-bar {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 8.1pt;
+      color: #ecfdf5;
+    }
+    h2 {
+      color: #0f172a;
+      font-size: 12pt;
+      margin: 13px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #ccfbf1;
+      page-break-after: avoid;
+    }
+    h2 .num { color: #0f766e; margin-right: 6px; }
+    h3 {
+      color: #0f766e;
+      font-size: 10pt;
+      margin: 10px 0 4px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; }
+    ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
+    li { margin-bottom: 3.5px; }
+    code {
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 8.2pt;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 7.9pt;
+      line-height: 1.4;
+      margin: 6px 0 10px 0;
+      page-break-inside: avoid;
+      white-space: pre-wrap;
+    }
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0 11px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin: 8px 0 11px 0;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 11px;
+      page-break-inside: avoid;
+    }
+    .card-teal { border-top: 3px solid #0f766e; }
+    .card-blue { border-top: 3px solid #2563eb; }
+    .card-purple { border-top: 3px solid #7c3aed; }
+    .card-amber { border-top: 3px solid #d97706; }
+    .card-title {
+      font-weight: 700;
+      font-size: 9.4pt;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 10px 0;
+      font-size: 8.3pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #134e4a;
+      color: #ffffff;
+      text-align: left;
+      padding: 5.5px 7.5px;
+      font-weight: 600;
+    }
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 5.5px 7.5px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout {
+      background: #f0fdfa;
+      border-left: 4px solid #0d9488;
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 8px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 8px 0 10px 0;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 12px;
+      padding-top: 7px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 7.8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PÁGINA 1 -->
+  <div class="cover-banner">
+    <div class="badge">Manual Práctico Personal · Windows + T3 Code + Obsidian</div>
+    <h1>Guía de Uso: T3Cortex (v1.0)</h1>
+    <p>Tu propia vault de Obsidian con CLI en Python estándar, Live Git Truth e índice local SQLite FTS5 de 0 tokens para ahorrar cuota y contexto en cada sesión de T3 Code.</p>
+    <div class="meta-bar">
+      <span><strong>Repositorio:</strong> github.com/AdrianJJim/t3-cortex</span>
+      <span><strong>Plataforma:</strong> Windows (PowerShell) + Linux/macOS</span>
+      <span><strong>Dependencias:</strong> 0 paquetes externos (Python 3 stdlib)</span>
+    </div>
+  </div>
+
+  <h2><span class="num">1.</span> Puesta en marcha en 3 pasos (2 minutos)</h2>
+  <div class="step-grid">
+    <div class="card card-teal">
+      <div class="card-title">Paso 1 · Instalar CLI y T3 Code</div>
+      <p>Ejecuta una sola vez el instalador PowerShell del repositorio:</p>
+      <p><code>.\scripts\install-windows.ps1</code></p>
+      <p>Añade el comando global <code>t3cortex</code> al <code>PATH</code>, cablea <code>AGENTS.md</code>, el hook <code>SessionStart</code> y la skill en T3 Code, y crea el índice inicial SQLite FTS5.</p>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title">Paso 2 · Abrir en Obsidian</div>
+      <p>Abre <strong>Obsidian</strong> &rarr; <em>Open folder as vault</em> y selecciona la carpeta:</p>
+      <p><code>t3-cortex\vault</code></p>
+      <p>Empieza explorando <code>_meta/INDEX.md</code> y el <strong>Graph View</strong> para ver tus proyectos, ADRs y guías conectadas.</p>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">Paso 3 · Registrar proyectos</div>
+      <p>Da de alta cada repositorio activo (ej. <code>portfolio</code>):</p>
+      <p><code>t3cortex init-project portfolio --workspace "C:\ruta" --write-memory-json</code></p>
+      <p>El hook detectará el proyecto al instante al abrir un hilo nuevo en T3 Code.</p>
+    </div>
+  </div>
+
+  <h3>Comandos exactos de arranque inicial</h3>
+<pre># 1. Instalar CLI global + conectar T3 Code (Antigravity / Codex / Claude)
+cd C:\Users\adrian\Documents\programaciont3\t3-cortex
+powershell -ExecutionPolicy Bypass -File .\scripts\install-windows.ps1
+
+# 2. Registrar tu proyecto portfolio en la vault
+t3cortex init-project portfolio --workspace "C:\Users\adrian\Documents\programaciont3\portfolio" --goal "Portfolio personal profesional" --write-memory-json
+
+# 3. Refrescar índice SQLite FTS5 y probar tu primer Hop 1
+t3cortex index
+t3cortex brief portfolio</pre>
+
+  <h2><span class="num">2.</span> ¿Cómo funciona por dentro y por qué ahorra tokens?</h2>
+  <p>En lugar de que T3 Code lea decenas de archivos cada vez que abres un hilo nuevo, <strong>T3Cortex</strong> separa el almacenamiento en <strong>4 zonas limpias</strong> dentro de <code>vault/</code> y mantiene los datos binarios/locales fuera del repo (<code>%LOCALAPPDATA%\t3-cortex\</code>):</p>
+
+<pre>T3 Code (Antigravity / Codex / Claude)
+   │  Hook SessionStart (&lt;30 ms) detecta el proyecto vía .agents/memory.json o .git
+   ▼
+CLI `t3cortex` (Python 3 stdlib · locks msvcrt en Windows / fcntl en Unix)
+   ├── Hop 1: `t3cortex brief &lt;slug&gt;`      (&le; 8 KB)  Git en vivo + INVARIANTS + NOW + ADRs activos + mapa
+   ├── Hop 2: `t3cortex recall "&lt;texto&gt;"`  (0 tokens) SQLite FTS5 (BM25) sobre vault, sesiones T3 y Git
+   └── Hop 3: `t3cortex show &lt;ID&gt;`         (Exacto)   Solo el ADR, EXP, #sección wiki o chunk necesario
+   │
+   ├──► vault/                                  (Obsidian: _meta/, global/, projects/, wiki/, handoffs/)
+   ├──► %LOCALAPPDATA%\t3-cortex\index\     (episodic.db — SQLite FTS5 con secretos redactados)
+   └──► %LOCALAPPDATA%\t3-cortex\backups\   (Backup Git local + ZIP diario con 14 días de retención)</pre>
+
+  <div class="callout">
+    <strong>Ahorro real en el día a día:</strong> Un arranque manual típico quema entre 10.000 y 30.000 tokens releyendo archivos y contexto viejo. Con <code>t3cortex brief</code> el agente se orienta en <strong>&le; 8 KB (~2.000 tokens)</strong>, con la rama y commits reales de Git al segundo, y solo consulta <code>recall</code> (0 tokens LLM de búsqueda) o <code>show</code> si necesita un detalle concreto.
+  </div>
+
+  <!-- PÁGINA 2 -->
+  <div class="page-break"></div>
+  <h2><span class="num">3.</span> Qué guardar en cada carpeta de tu Vault de Obsidian</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Zona / Archivo</th>
+        <th style="width: 14%;">Tope</th>
+        <th style="width: 62%;">Qué va aquí y regla de oro</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>global/*.md</code></td>
+        <td>Conciso</td>
+        <td>Preferencias tuyas de trabajo, infraestructura Windows/T3 y procedimientos válidos para todos tus proyectos.</td>
+      </tr>
+      <tr>
+        <td><code>projects/&lt;slug&gt;/INVARIANTS.md</code></td>
+        <td><strong>&le; 3 KB</strong></td>
+        <td>Reglas permanentes, contratos técnicos y trampas verificadas que <strong>siempre</strong> aplican. Jamás escribas un diario cronológico aquí.</td>
+      </tr>
+      <tr>
+        <td><code>projects/&lt;slug&gt;/NOW.md</code></td>
+        <td><strong>&le; 1.5 KB</strong></td>
+        <td>Tarjeta descartable con el foco actual y el siguiente paso. Al cambiar de fase, se <strong>reemplaza entera</strong> con <code>t3cortex now set</code>.</td>
+      </tr>
+      <tr>
+        <td><code>projects/&lt;slug&gt;/decisions/ADR-NNN-*.md</code></td>
+        <td>Inmutable</td>
+        <td>Decisiones técnicas importantes creadas con <code>t3cortex adr create</code>. Si una decisión cambia, el nuevo ADR usa <code>--supersedes ADR-001</code> y el viejo se oculta solo del <code>brief</code>.</td>
+      </tr>
+      <tr>
+        <td><code>projects/&lt;slug&gt;/EXPERIMENTS.md</code></td>
+        <td>Por <code>##</code></td>
+        <td>Pruebas y benchmarks bajo encabezados <code>## EXP-001: Título</code>. Cada experimento se indexa por separado en FTS5.</td>
+      </tr>
+      <tr>
+        <td><code>wiki/systems/*.md</code></td>
+        <td><strong>&le; 5 KB</strong></td>
+        <td>Runbooks reutilizables de herramientas o entornos (flags, errores conocidos). Marca <code>project: global</code> si sirve para varios proyectos.</td>
+      </tr>
+      <tr>
+        <td><code>wiki/playbooks/*.md</code></td>
+        <td><strong>5–10 KB</strong><br/>(máx. 14 KB)</td>
+        <td>Casos de estudio <strong>cerrados</strong> (<code>YYYY-MM-DD-proyecto-slug.md</code>) solo cuando pidas <em>"documenta en wiki"</em>. Incluye siempre <em>"Qué falló / NO repetir"</em>.</td>
+      </tr>
+      <tr>
+        <td><code>handoffs/*.md</code></td>
+        <td>1 por hito</td>
+        <td>Traspaso conciso al terminar un hito o cambiar de agente. No hace falta crear uno en cada turno porque <code>recall</code> ya indexa tus sesiones de T3 Code.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4.</span> Tu flujo de trabajo diario paso a paso</h2>
+  <div class="grid-2">
+    <div class="card card-teal">
+      <div class="card-title">1. Al abrir un hilo nuevo en T3 Code</div>
+      <ol>
+        <li>El hook <code>SessionStart</code> inyecta el slug automáticamente.</li>
+        <li>Si quieres forzarlo manualmente, dile al agente: <em>"Empieza con <code>t3cortex brief &lt;slug&gt;</code>"</em>.</li>
+        <li>Nunca pegues logs largos ni historiales enteros en el primer mensaje.</li>
+      </ol>
+    </div>
+    <div class="card card-blue">
+      <div class="card-title">2. Al buscar contexto pasado</div>
+      <ol>
+        <li>Pide o ejecuta <code>t3cortex recall "tema" --project &lt;slug&gt;</code>.</li>
+        <li>Busca en tus notas, commits Git y sesiones previas de Antigravity/Codex con <strong>0 tokens LLM</strong>.</li>
+        <li>Abre solo la pieza exacta con <code>t3cortex show &lt;ID&gt;</code>.</li>
+      </ol>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">3. Al cerrar una fase o decisión</div>
+      <ol>
+        <li>Actualiza <code>NOW.md</code> de forma atómica con <code>t3cortex now set</code>.</li>
+        <li>Si tomaste una decisión clave, regístrala con <code>t3cortex adr create</code>.</li>
+        <li>Solo si cerraste un bloque importante y quieres guía duradera, di: <strong>"documenta en wiki"</strong>.</li>
+      </ol>
+    </div>
+    <div class="card card-amber">
+      <div class="card-title">4. Al editar notas tú mismo en Obsidian</div>
+      <ol>
+        <li>Puedes editar cualquier nota Markdown cómodamente desde Obsidian.</li>
+        <li>Al terminar, ejecuta <code>t3cortex verify</code> (audita secretos y presupuestos) y <code>t3cortex index</code> (actualiza SQLite FTS5).</li>
+        <li>Haz backup local cuando quieras con <code>.\scripts\backup-vault.ps1</code>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- PÁGINA 3 -->
+  <div class="page-break"></div>
+  <h2><span class="num">5.</span> Chuleta rápida de comandos (PowerShell)</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 31%;">Objetivo</th>
+        <th style="width: 69%;">Comando</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hop 1 · Orientación</strong></td>
+        <td><code>t3cortex brief &lt;slug&gt;</code> &nbsp;(o <code>--all-decisions</code> para ver también ADRs antiguos)</td>
+      </tr>
+      <tr>
+        <td><strong>Hop 2 · Búsqueda FTS5</strong></td>
+        <td><code>t3cortex recall "consulta" --project &lt;slug&gt; [--source vault|sessions|git]</code></td>
+      </tr>
+      <tr>
+        <td><strong>Hop 2 · Regex por zona</strong></td>
+        <td><code>t3cortex query "patrón" --project &lt;slug&gt; --zone decisions</code></td>
+      </tr>
+      <tr>
+        <td><strong>Hop 3 · Lectura quirúrgica</strong></td>
+        <td><code>t3cortex show ADR-001 --project &lt;slug&gt;</code> &nbsp;|&nbsp; <code>t3cortex show wiki/systems/guia#seccion</code></td>
+      </tr>
+      <tr>
+        <td><strong>Reemplazar <code>NOW.md</code></strong></td>
+        <td><code>Get-Content now.md -Raw | t3cortex now set --project &lt;slug&gt; --agent antigravity</code></td>
+      </tr>
+      <tr>
+        <td><strong>Crear ADR inmutable</strong></td>
+        <td><code>t3cortex adr create --project &lt;slug&gt; --title "Título" [--supersedes ADR-001] [--pin]</code></td>
+      </tr>
+      <tr>
+        <td><strong>Crear Handoff de hito</strong></td>
+        <td><code>Get-Content h.md -Raw | t3cortex handoff --project &lt;slug&gt; --agent antigravity --title "Hito"</code></td>
+      </tr>
+      <tr>
+        <td><strong>Incorporar proyecto nuevo</strong></td>
+        <td><code>t3cortex init-project &lt;slug&gt; --workspace "C:\ruta" --goal "..." --write-memory-json</code></td>
+      </tr>
+      <tr>
+        <td><strong>Auditar seguridad/límites</strong></td>
+        <td><code>t3cortex verify &lt;slug&gt; --hop1-only</code> &nbsp;|&nbsp; <code>t3cortex verify --strict</code></td>
+      </tr>
+      <tr>
+        <td><strong>Diagnóstico 0-token</strong></td>
+        <td><code>t3cortex hygiene-report</code> &nbsp;|&nbsp; <code>t3cortex status</code> &nbsp;|&nbsp; <code>t3cortex index --rebuild</code></td>
+      </tr>
+      <tr>
+        <td><strong>Backup local + Tests</strong></td>
+        <td><code>.\scripts\backup-vault.ps1</code> &nbsp;|&nbsp; <code>py -3 -m unittest discover -s tests -v</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">6.</span> Reglas de Economía de Subagentes y Seguridad</h2>
+  <div class="grid-2">
+    <div class="card card-teal">
+      <div class="card-title">Cómo maximizar el ahorro de tokens en T3 Code</div>
+      <ul>
+        <li><strong>Ediciones pequeñas (&lt; 3 archivos):</strong> resuélvelas directamente en el hilo principal; lanzar subagentes tiene coste de arranque y rompe la caché de contexto.</li>
+        <li><strong>Subagentes solo cuando compensan:</strong> salidas gigantes/ruidosas (para devolver un resumen corto), tareas paralelas en <em>worktrees</em> o trabajo mecánico acotado (&gt; 150 líneas con tests).</li>
+        <li><strong>Subagentes en solo lectura sobre la vault:</strong> solo el hilo principal escribe en <code>NOW.md</code>, <code>ADR</code> o <code>wiki/</code>.</li>
+        <li><strong>Cero "dreaming" oculto:</strong> jamás se ejecutan resúmenes automáticos en segundo plano sin tu orden explícita.</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <div class="card-title">Seguridad incorporada en T3Cortex</div>
+      <ul>
+        <li><strong>Delimitadores Data-Only:</strong> toda salida de la vault se envuelve en <code>BEGIN/END UNTRUSTED VAULT DATA</code> para evitar inyección de prompts.</li>
+        <li><strong>Bloqueo de secretos:</strong> la CLI rechaza escribir tokens (<code>sk-</code>, <code>ghp_</code>, <code>AIza</code>, AWS, PEM, contraseñas) y redacta con <code>[REDACTED]</code> antes de guardar en <code>episodic.db</code>.</li>
+        <li><strong>Estado desacoplado:</strong> <code>episodic.db</code>, locks y backups viven en <code>%LOCALAPPDATA%\t3-cortex\</code>, nunca dentro de tu repo Git.</li>
+        <li><strong>Contención de rutas:</strong> <code>show</code> bloquea <code>..</code>, rutas externas y symlinks que escapen de <code>vault/</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-warn">
+    <strong>Restauración ante borrado accidental:</strong> Si alguna vez borras o estropeas una nota editando en Obsidian, puedes recuperarla al instante desde el repositorio Git de backups locales:<br/>
+    <code>git -C "$env:LOCALAPPDATA\t3-cortex\backups\repo" show HEAD:projects/&lt;slug&gt;/NOW.md &gt; .\vault\projects\&lt;slug&gt;\NOW.md</code>
+  </div>
+
+  <div class="footer-note">
+    <span>T3Cortex v1.0 · Manual Personal de Adrian (AdrianJJim)</span>
+    <span>Optimización de Tokens en T3 Code + Obsidian</span>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Local runtime state & sensitive files (must NEVER be committed)
+__pycache__/
+*.py[cod]
+*.db
+*.db-wal
+*.db-shm
+*.lock
+*.tmp
+*.temp
+.env
+.env.*
+*.key
+*.pem
+settings.json
+
+# Obsidian local workspace state (changes on every tab/window resize)
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.obsidian/cache
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini

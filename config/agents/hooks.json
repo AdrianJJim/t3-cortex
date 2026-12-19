@@ -1,0 +1,12 @@
+{
+  "t3-cortex-session-pointer": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "py -3 \"__REPO_DIR__\\scripts\\session-start-hook.py\"",
+        "timeout": 5
+      }
+    ]
+  }
+}

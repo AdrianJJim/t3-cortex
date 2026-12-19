@@ -1,0 +1,20 @@
+# Exclusiones de sincronización (Self-hosted LiveSync / Sync)
+.git/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+*password*
+*token*
+settings.json
+*.tmp
+*.temp
+*.lock
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resumen Técnico — AgentVault v2.5.2 (Rubense110/agentvault)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm 13mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.38;
+      font-size: 8.9pt;
+      margin: 0;
+      padding: 0;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #312e81 100%);
+      color: #ffffff;
+      padding: 16px 22px;
+      border-radius: 10px;
+      margin-bottom: 11px;
+    }
+    .cover-banner h1 {
+      margin: 0 0 6px 0;
+      font-size: 19pt;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #e0e7ff;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .cover-banner h1 {
+      margin: 0 0 8px 0;
+      font-size: 21pt;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .cover-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 10pt;
+      max-width: 92%;
+    }
+    .meta-bar {
+      display: flex;
+      gap: 18px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 8.4pt;
+      color: #e2e8f0;
+    }
+    h2 {
+      color: #0f172a;
+      font-size: 12pt;
+      margin: 13px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #e2e8f0;
+      page-break-after: avoid;
+    }
+    h2 .num {
+      color: #2563eb;
+      margin-right: 6px;
+    }
+    h3 {
+      color: #1e3a8a;
+      font-size: 10.5pt;
+      margin: 12px 0 5px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+    code {
+      font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-size: 8.6pt;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 8pt;
+      line-height: 1.42;
+      overflow-x: auto;
+      margin: 8px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 12px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px 0;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 11px;
+      page-break-inside: avoid;
+    }
+    .card-accent {
+      border-top: 3px solid #2563eb;
+    }
+    .card-green {
+      border-top: 3px solid #059669;
+    }
+    .card-purple {
+      border-top: 3px solid #7c3aed;
+    }
+    .card-amber {
+      border-top: 3px solid #d97706;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 9.8pt;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 12px 0 14px 0;
+      page-break-inside: avoid;
+    }
+    .kpi {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1d4ed8;
+      line-height: 1.1;
+    }
+    .kpi-label {
+      font-size: 7.7pt;
+      color: #334155;
+      margin-top: 3px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 8.6pt;
+      page-break-inside: avoid;
+    }
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .callout {
+      background: #f0fdf4;
+      border-left: 4px solid #16a34a;
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .callout-sec {
+      background: #fef2f2;
+      border-left: 4px solid #dc2626;
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      margin: 10px 0 12px 0;
+      page-break-inside: avoid;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cover-banner">
+    <div class="badge">Análisis Técnico de Referencia · Optimización de Tokens</div>
+    <h1>Cómo funciona AgentVault (v2.5.2)</h1>
+    <p>Resumen arquitectónico y operativo del repositorio <strong>Rubense110/agentvault</strong>: sistema de memoria persistente multi-agente con Obsidian, Live Git Truth e índice local SQLite FTS5 de cero tokens.</p>
+    <div class="meta-bar">
+      <span><strong>Repositorio fuente:</strong> github.com/Rubense110/agentvault</span>
+      <span><strong>Versión analizada:</strong> v2.5.2</span>
+      <span><strong>Tecnología:</strong> Python 3 stdlib + SQLite FTS5 + Obsidian</span>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-val">&le; 8 KB</div>
+      <div class="kpi-label">Presupuesto Hop 1 (<code>brief</code>) al arrancar sesión</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">0 Tokens</div>
+      <div class="kpi-label">Búsqueda local SQLite FTS5 (sin LLMs ni embeddings)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">4 Zonas</div>
+      <div class="kpi-label">Separación estricta de conocimiento en Markdown</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">3 Saltos</div>
+      <div class="kpi-label">Carga progresiva: orientar &rarr; buscar &rarr; leer</div>
+    </div>
+  </div>
+
+  <h2><span class="num">1.</span> ¿Qué problema resuelve AgentVault?</h2>
+  <p>Los sistemas tradicionales de memoria para agentes de programación (como Codex, Google Antigravity en T3 Code, Claude Code u OpenCode) suelen fracasar por dos motivos predecibles que disparan el consumo de tokens:</p>
+  <div class="grid-2">
+    <div class="card card-amber">
+      <div class="card-title">1. Inflación de contexto y deriva con Git</div>
+      <p>Los archivos manuales en prosa como <code>STATE.md</code> o <code>DECISIONS.md</code> crecen sin límite (hasta 36.5 KB, <strong>3.27&times;</strong> más de lo necesario), contradicen el estado real de <code>git status</code> y queman miles de tokens cada vez que se inicia un hilo nuevo.</p>
+    </div>
+    <div class="card card-amber">
+      <div class="card-title">2. Wikis de "solo escritura" y sesiones perdidas</div>
+      <p>Los agentes rara vez mantienen espejos actualizados de la arquitectura del código, mientras que las sesiones interrumpidas o sin <em>handoff</em> se pierden en logs masivos que cuestan una fortuna volver a leer.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Filosofía central:</strong> En lugar de volcar toda la memoria al prompt o levantar bases de datos vectoriales pesadas, AgentVault combina una <strong>vault de Obsidian en 4 zonas</strong>, estado de <strong>Git calculado en vivo</strong>, un <strong>índice episódico SQLite FTS5 local</strong> y un protocolo de <strong>recuperación progresiva en 3 saltos (3-Hop Progressive Disclosure)</strong>. Todo escrito en Python 3 estándar, sin paquetes externos, sin LLMs en segundo plano y con ~0 MB de RAM en reposo.
+  </div>
+
+  <div class="page-break"></div>
+  <h2><span class="num">2.</span> El motor de ahorro de tokens: 3-Hop Progressive Disclosure</h2>
+  <p>Los agentes tienen estrictamente prohibido leer toda la vault de golpe. En su lugar, siguen un embudo determinista de 3 saltos donde cada salto solo consume contexto si realmente hace falta:</p>
+
+  <div class="grid-3">
+    <div class="card card-accent">
+      <div class="card-title">Hop 1 &middot; Orientación (<code>brief</code>)</div>
+      <p><strong>Presupuesto: &le; 8 KB (~2.000 tokens).</strong></p>
+      <p>Ejecuta <code>agentvault brief &lt;proyecto&gt;</code>. Genera una vista materializada en vivo con:</p>
+      <ul>
+        <li><strong>Live Git Truth:</strong> rama, SHAs, worktrees (&le;3), últimos 3 commits y estado de merge real (nunca guardado en prosa).</li>
+        <li><strong><code>INVARIANTS.md</code> (&le; 3 KB):</strong> reglas duraderas y trampas.</li>
+        <li><strong><code>NOW.md</code> (&le; 1.5 KB):</strong> tarjeta descartable de foco actual.</li>
+        <li><strong>ADRs activos:</strong> derivados automáticamente ocultando los sustituidos (<code>supersedes:</code>).</li>
+        <li><strong>Mapa compacto:</strong> guías <code>wiki/</code>, últimos 3 playbooks, 3 experimentos y último handoff.</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">Hop 2 &middot; Búsqueda (<code>recall</code> / <code>query</code>)</div>
+      <p><strong>Coste de búsqueda: 0 tokens LLM.</strong></p>
+      <p>Solo cuando falta un dato concreto:</p>
+      <ul>
+        <li><code>recall "&lt;términos&gt;"</code> consulta el índice local <strong>SQLite FTS5 con ranking BM25</strong> sobre toda la vault, sesiones anteriores (Codex/Antigravity) y últimos 200 commits Git.</li>
+        <li>Prioriza documentos del proyecto activo e incluye conocimiento <code>global</code> (o estrictamente el proyecto con <code>--strict-project</code>).</li>
+        <li><code>query "&lt;regex&gt;"</code> lanza <code>ripgrep</code> por zonas y etiqueta cada ADR como <code>[ACTIVE]</code> o <code>[SUPERSEDED]</code>.</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <div class="card-title">Hop 3 &middot; Lectura quirúrgica (<code>show</code>)</div>
+      <p><strong>Solo el registro exacto necesario.</strong></p>
+      <p>Ejecuta <code>agentvault show &lt;id&gt;</code> para leer únicamente:</p>
+      <ul>
+        <li>Un <code>ADR-NNN</code> o <code>EXP-NNN</code> concreto.</li>
+        <li>Una sección concreta de la wiki (<code>wiki/playbooks/...#seccion</code>). Si la sección no existe, falla explícitamente en lugar de volcar todo el archivo.</li>
+        <li>Un <code>handoff/&lt;id&gt;</code> o un fragmento puntual de sesión (<code>antigravity:&lt;id&gt;#c2</code>).</li>
+        <li>Envuelve la salida en delimitadores de datos no confiables.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p><strong>Recorte automático elegante (Graceful Trim):</strong> si <code>brief</code> supera <code>--max-bytes</code> (8.000 B por defecto), recorta en orden estricto para no romper el foco: (1) quita <code>Log(-3)</code> &rarr; (2) quita el extracto del último handoff &rarr; (3) reduce playbooks a 2 &rarr; (4) recorta ADRs intermedios manteniendo siempre los 2 fundacionales, los marcados con <code>pin: true</code> y los más recientes.</p>
+
+  <div class="page-break"></div>
+  <h2><span class="num">3.</span> Arquitectura de la Vault de Obsidian (4 Zonas + Gobernanza)</h2>
+  <p>La vault vive en texto plano Markdown (<code>~/agentvault</code>) para acceso instantáneo por CLI y se visualiza o edita cómodamente desde Obsidian. Cada tipo de información tiene un único dueño y un límite de tamaño claro:</p>
+
+<pre>~/agentvault/
+├── .obsidian/                      # Configuración mínima de Obsidian
+├── .livesync/ignore                # Exclusiones de sincronización (.env*, *.key, .git/, etc.)
+├── _meta/                          # Gobernanza: SCHEMA.md, INDEX.md (&le; 4 KB), LOG.md, templates/
+├── global/                         # ZONA 1 — Memoria transversal del host
+│   ├── preferences.md              #   Preferencias de trabajo y convenciones globales
+│   ├── infrastructure.md           #   Entorno, rutas, servicios y herramientas
+│   └── procedures.md               #   Procedimientos repetibles entre proyectos
+├── projects/&lt;project-slug&gt;/        # ZONA 2 — Memoria operativa del proyecto (SIN STATE.md manual)
+│   ├── INVARIANTS.md               #   Reglas duraderas, contratos y trampas (&le; 3 KB, no cronológico)
+│   ├── NOW.md                      #   Foco actual descartable, reemplazo atómico (&le; 1.5 KB)
+│   ├── EXPERIMENTS.md              #   Estudios reproducibles (## EXP-NNN, indexados individualmente)
+│   └── decisions/ADR-NNN-*.md      #   Decisiones inmutables (frontmatter: artifacts, supersedes, pin)
+├── wiki/                           # ZONA 3 — Base de conocimiento bajo demanda
+│   ├── INDEX.md                    #   Catálogo mantenido de guías, playbooks y fuentes
+│   ├── systems/                    #   Runbooks de herramientas/entornos (&le; 5 KB, global o proyecto)
+│   ├── concepts/                   #   Conceptos y patrones del dominio
+│   ├── playbooks/                  #   Casos de estudio CERRADOS por fecha (5–10 KB, máx. 14 KB)
+│   └── sources/                    #   Resúmenes inmutables de fuentes externas
+└── handoffs/                       # ZONA 4 — Traspasos por hito (YYYY-MM-DD-HHMM-proj-agent-hex.md)</pre>
+
+  <h3>Reglas clave de propiedad de datos (Zero Bloat)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Tipo de dato</th>
+        <th style="width: 28%;">Dónde vive</th>
+        <th style="width: 48%;">Cómo evita el desperdicio de tokens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Estado volátil de Git</strong></td>
+        <td>Nunca en Markdown (calculado en vivo)</td>
+        <td><code>brief</code> consulta Git con <code>GIT_OPTIONAL_LOCKS=0</code>; cero riesgo de ramas/SHAs obsoletos.</td>
+      </tr>
+      <tr>
+        <td><strong>Reglas permanentes</strong></td>
+        <td><code>INVARIANTS.md</code> (&le; 3 KB)</td>
+        <td>Sin diario cronológico; solo invariantes y trampas que siempre aplican.</td>
+      </tr>
+      <tr>
+        <td><strong>Foco de la tarea actual</strong></td>
+        <td><code>NOW.md</code> (&le; 1.5 KB)</td>
+        <td>Se reemplaza entero vía <code>agentvault now set</code> al cambiar de fase; jamás se acumula historial.</td>
+      </tr>
+      <tr>
+        <td><strong>Decisiones técnicas</strong></td>
+        <td><code>decisions/ADR-NNN-*.md</code></td>
+        <td>Inmutables; si una decisión cambia, el nuevo ADR usa <code>supersedes: ADR-001</code> y el viejo desaparece de Hop 1.</td>
+      </tr>
+      <tr>
+        <td><strong>Wiki bajo demanda</strong></td>
+        <td><code>wiki/systems/</code> y <code>wiki/playbooks/</code></td>
+        <td>No espeja código vivo. Solo se escribe cuando el usuario pide <em>"documenta en wiki"</em>, cargando <code>SKILL.md</code> solo en ese turno (0 overhead en turnos rutinarios).</td>
+      </tr>
+      <tr>
+        <td><strong>Sesiones pasadas</strong></td>
+        <td><code>episodic.db</code> (SQLite FTS5)</td>
+        <td>Recupera decisiones de sesiones interrumpidas o sin handoff sin tener que escribir handoffs en cada turno.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2><span class="num">4.</span> Índice Episódico Local (<code>episodic.db</code>) y Verificación</h2>
+  <p>El archivo <code>episodic.db</code> (permisos <code>0600</code>, fuera de la vault y <strong>nunca sincronizado</strong>) usa la extensión FTS5 integrada en Python <code>sqlite3</code> para ofrecer búsqueda instantánea sin APIs externas:</p>
+  <ul>
+    <li><strong>Indexación incremental por <code>mtime</code>/<code>size</code>:</strong> se actualiza automáticamente en <code>recall</code> si tiene más de 5 minutos, cada 2 horas en el backup, o manualmente con <code>agentvault index [--rebuild]</code>.</li>
+    <li><strong>Troceado inteligente por secciones (<code>##</code>):</strong> divide <code>EXPERIMENTS.md</code> por cada <code>## EXP-NNN</code> y cualquier página de <code>wiki/</code> &gt; 8 KB (o nota &gt; 20 KB) por encabezados <code>##</code> (con sub-troceado a 14–16 KB) para evitar truncamientos silenciosos.</li>
+    <li><strong>Cobertura de 4 fuentes:</strong> (1) Vault Markdown, (2) sesiones Codex (<code>~/.codex/sessions/**/*.jsonl</code>), (3) sesiones Antigravity (solo <code>transcript.jsonl</code> compacto, nunca <code>transcript_full.jsonl</code>) y (4) los últimos 200 commits Git por proyecto.</li>
+    <li><strong>Verificación y diagnóstico 0-token:</strong> <code>agentvault verify --hop1-only</code> audita presupuestos de bytes, enlaces rotos, rutas efímeras (<code>/tmp/</code>) y secretos; <code>agentvault hygiene-report</code> emite un diagnóstico de solo lectura sin ejecutar nunca consolidaciones automáticas ("dreaming") que gasten cuota sin permiso humano.</li>
+  </ul>
+
+  <h2><span class="num">5.</span> Integración Multi-Agente y Economía de Subagentes</h2>
+  <p>Una única fuente canónica en <code>~/.agents/</code> (<code>AGENTS.md</code>, <code>hooks.json</code> y <code>skills/agent-memory/SKILL.md</code>) se enlaza simbólicamente hacia todos los agentes (Codex, Google Antigravity / T3 Code, OpenCode y Claude Code):</p>
+  <div class="grid-2">
+    <div class="card card-accent">
+      <div class="card-title">Hook <code>SessionStart</code> (&lt; 30 ms)</div>
+      <p>Script Python de solo lectura (<code>session-start-hook.py</code>) que detecta automáticamente el proyecto activo leyendo <code>.agents/memory.json</code> o la raíz Git (compatible con <em>worktrees</em>) e inyecta una sola línea indicando <code>agentvault brief &lt;slug&gt;</code>. En carpetas scratch no inyecta nada (cero ruido).</p>
+    </div>
+    <div class="card card-green">
+      <div class="card-title">Economía de Subagentes y Modelos</div>
+      <p><code>AGENTS.md</code> define reglas de ahorro de cuota: ejecución directa para cambios en &lt; 3 archivos (evitando <em>cold starts</em> y pérdida de KV-cache), delegación a modelos ligeros solo para escudos de contexto sucio o tareas paralelas aisladas, subagentes en modo <strong>solo lectura</strong> sobre la vault y corte temprano tras 2 fallos.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">6.</span> Sincronización Obsidian (E2EE), Backups y Seguridad</h2>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Sincronización &amp; Backups Desacoplados</div>
+      <ul>
+        <li><strong>Self-hosted LiveSync + CouchDB:</strong> sincroniza la vault con Obsidian en móvil y escritorio usando cifrado extremo a extremo (E2EE) y ofuscación de rutas. Las credenciales y la base PouchDB local viven fuera de la vault (<code>~/.local/share/agentvault-livesync</code>).</li>
+        <li><strong>Backups cada 2 horas:</strong> copia en un repositorio Git local independiente + archivos diarios <code>.tar.gz</code> con retención de 14 días, fuera de la carpeta sincronizada.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Modelo de Seguridad (Trust Boundaries)</div>
+      <ul>
+        <li><strong>Defensa Data-Only:</strong> toda salida de <code>brief</code>, <code>recall</code>, <code>query</code> y <code>show</code> se envuelve entre delimitadores <code>BEGIN/END UNTRUSTED VAULT DATA</code> para mitigar <em>prompt injection</em> indirecto.</li>
+        <li><strong>Guardas de secretos:</strong> bloquea escrituras con claves API, tokens GitHub/AWS, claves PEM o URIs de LiveSync, y redacta secretos antes de indexar en <code>episodic.db</code>.</li>
+        <li><strong>Contención de rutas:</strong> rechaza <code>..</code> y symlinks que escapen de la vault.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout-sec">
+    <strong>A tener en cuenta para Windows + T3 Code:</strong> El repositorio original <code>Rubense110/agentvault</code> está construido exclusivamente para Linux: depende de <code>fcntl.flock</code> (inexistente en Windows), <code>systemd --user</code>, scripts <code>bash</code>, <code>ripgrep</code> obligatorio y rutas POSIX (<code>~/.local/share</code>). Por ello, nuestra nueva implementación propia (<code>t3-cortex</code>) conserva toda la arquitectura probada de v2.5.2 pero la adapta de forma nativa y multiplataforma para <strong>Windows + PowerShell + T3 Code + Obsidian</strong>, con bloqueo compatible con Windows (<code>msvcrt</code>), búsqueda regex nativa en Python sin requerir <code>rg</code>, instalador PowerShell para T3 Code y vault lista para usar desde el minuto 1.
+  </div>
+
+  <div class="footer-note">
+    <span>Resumen generado a partir de Rubense110/agentvault (v2.5.2)</span>
+    <span>Optimización de Tokens en T3 Code + Obsidian</span>
+  </div>
+
+</body>
+</html>

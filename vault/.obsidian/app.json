@@ -1,0 +1,10 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "attachmentFolderPath": "_meta/attachments",
+  "strictLineBreaks": false,
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "defaultViewMode": "source",
+  "livePreview": true
+}
