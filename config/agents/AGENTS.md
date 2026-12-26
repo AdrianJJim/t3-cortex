@@ -22,6 +22,7 @@ Vault Markdown compartida para Obsidian y T3 Code (CLI: `t3cortex`).
 - **Wiki bajo demanda:** Cuando el usuario pida *"documenta en wiki"*, carga `t3cortex-memory/SKILL.md` y sigue su protocolo (`systems/` <= 5 KB, `playbooks/` 5–10 KB cerrados; nunca espejos de código vivo).
 - **Handoffs:** Escribe **1** handoff conciso por hito (`t3cortex handoff`); `recall` ya cubre sesiones intermedias o interrumpidas.
 - **Verificación:** Etiqueta afirmaciones (`[VERIFIED]`, `[DECISION]`, `[PROPOSAL]`, `[HYPOTHESIS]`) y ejecuta `t3cortex verify [proyecto] --hop1-only` antes de terminar.
+- **Entrega en Git (`main`):** Al terminar una tarea y verificar que todo pasa correctamente, haz commit y sube los cambios directamente a `main` (`git push origin main`), salvo que el usuario indique otra rama o pida explícitamente no subirlos.
 
 ## Economía de Subagentes y Modelos
 - **Ejecución directa por defecto:** No lances subagentes para ediciones pequeñas (< 3 archivos) cuyo contexto ya tienes cargado (evita *cold starts* y pérdida de KV-cache).
