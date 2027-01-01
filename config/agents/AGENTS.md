@@ -29,3 +29,7 @@ Vault Markdown compartida para Obsidian y T3 Code (CLI: `t3cortex`).
 - **Delega a modelos ligeros solo para:** (1) aislar salidas muy ruidosas/grandes devolviendo resumen corto, (2) trabajo paralelo independiente en `worktree`, o (3) tareas mecánicas acotadas (> 150 líneas) con especificación clara y test automático.
 - **Subagentes en solo lectura sobre la vault:** Solo el agente integrador actualiza `NOW.md`, `INVARIANTS.md`, `ADR` o `wiki/`.
 - **Corta bucles temprano:** Si un subagente falla 2 intentos de verificación, escala al agente principal en lugar de iterar sin fin.
+
+## Estándares Obligatorios de Diseño, Responsive y UX
+- **Responsive obligatorio y verificado en móvil:** Todo lo que se implemente debe crearse responsive desde el inicio (adaptando estructura, navegación, tablas, formularios y controles) y comprobarse expresamente en vista móvil para verificar que se ve y funciona bien antes de entregar.
+- **UX de verdad (experiencia limpia y positiva siempre):** Todo lo que se diseñe e implemente debe ofrecer una experiencia de usuario real, limpia, intuitiva y positiva en todo momento (jerarquía clara, flujos sin fricción, feedback comprensible, estados de carga/vacío/error cuidados y cero elementos rotos o confusos).
